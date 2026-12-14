@@ -281,14 +281,11 @@ void PrintSeqKotlinDataSequenceOf(ModuleList* mods, Module* mod, TypeDef* td)
 	fprintf(src, "> = emptyList(),\n");
 	fprintf(src, ") : List<");
 	PrintKotlinType(src, mods, mod, td->type->basicType->a.setOf);
-	fprintf(src, "> by items, java.io.Serializable {\n");
+	fprintf(src, "> by items {\n");
 	handleDeprecatedSequenceKotlin(src, mod, td);
 	fprintf(src, "  constructor(vararg items: ");
 	PrintKotlinType(src, mods, mod, td->type->basicType->a.setOf);
 	fprintf(src, ") : this(items.toList())\n\n");
-	fprintf(src, "  companion object {\n");
-	fprintf(src, "    private const val serialVersionUID = 2L\n");
-	fprintf(src, "  }\n");
 	fprintf(src, "}\n");
 
 	if (isCustomSerializer == 0)
@@ -369,7 +366,7 @@ void PrintSeqKotlinDataSequence(ModuleList* mods, Module* mod, TypeDef* td)
 		fprintf(src, "@Serializable\n");
 	/* ponytail: Kotlin forbids empty data class; empty ASN SEQUENCE → plain open class */
 	if (fieldCount == 0)
-		fprintf(src, "open class %s : java.io.Serializable {\n", name);
+		fprintf(src, "open class %s {\n", name);
 	else
 	{
 		fprintf(src, "open class %s(\n", name);
@@ -405,12 +402,9 @@ void PrintSeqKotlinDataSequence(ModuleList* mods, Module* mod, TypeDef* td)
 					PrintKotlinTypeConstructor(src, mods, mod, e->type);
 			}
 		}
-		fprintf(src, "\n) : java.io.Serializable {\n");
+		fprintf(src, "\n) {\n");
 	}
 	handleDeprecatedSequenceKotlin(src, mod, td);
-	fprintf(src, "  companion object {\n");
-	fprintf(src, "      private const val serialVersionUID = 3L\n");
-	fprintf(src, "  }\n");
 	fprintf(src, "}\n");
 	fclose(src);
 	free(name);
@@ -456,11 +450,8 @@ void PrintKotlinChoiceDefCode(ModuleList* mods, Module* mod, TypeDef* td)
 			fprintf(src, "? = null");
 		}
 	}
-	fprintf(src, "\n) : java.io.Serializable {\n\n");
+	fprintf(src, "\n) {\n\n");
 	handleDeprecatedSequenceKotlin(src, mod, td);
-	fprintf(src, "  companion object {\n");
-	fprintf(src, "      private const val serialVersionUID = 3L\n");
-	fprintf(src, "  }\n");
 	fprintf(src, "}\n");
 	fclose(src);
 	free(name);
@@ -579,11 +570,8 @@ void PrintKotlinSimpleDef(ModuleList* mods, Module* mod, TypeDef* td)
 		fprintf(src, " = ");
 		PrintKotlinNativeTypeConstructor(src, td->type);
 	}
-	fprintf(src, "\n) : java.io.Serializable {\n");
+	fprintf(src, "\n) {\n");
 	handleDeprecatedSequenceKotlin(src, mod, td);
-	fprintf(src, "  companion object {\n");
-	fprintf(src, "      private const val serialVersionUID = 3L\n");
-	fprintf(src, "  }\n");
 	fprintf(src, "}\n");
 	free(name);
 	fclose(src);
