@@ -269,9 +269,8 @@ void PrintSeqKotlinDataSequenceOf(ModuleList* mods, Module* mod, TypeDef* td)
 	fprintf(src, "package com.estos.asn\n\n");
 	if (isCustomSerializer == 1)
 		fprintf(src, "import com.estos.asnconnector.util.kserialize.AsnOptionalParametersSerializer\n");
-	fprintf(src, "import kotlinx.serialization.Serializable\n");
-	fprintf(src, "import javax.annotation.Generated\n\n");
-	printSequenceComment(src, mod, td, COMMENTSTYLE_JAVA);
+	fprintf(src, "import kotlinx.serialization.Serializable\n\n");
+	printSequenceComment(src, mod, td, COMMENTSTYLE_KOTLIN);
 	fprintf(src, "@Serializable(with = %s::class)\n", serializerName);
 	fprintf(src, "data class %s(\n", name);
 	fprintf(src, "  val items: List<");
@@ -312,7 +311,6 @@ void PrintSeqKotlinDataSequenceOf(ModuleList* mods, Module* mod, TypeDef* td)
 		fprintf(serializerSrc, "    override fun serialize(encoder: Encoder, value: %s) {\n", name);
 		fprintf(serializerSrc, "        listSerializer.serialize(encoder, value)\n");
 		fprintf(serializerSrc, "    }\n\n");
-		fprintf(serializerSrc, "    @Throws(SerializationException::class)\n");
 		fprintf(serializerSrc, "    override fun deserialize(decoder: Decoder): %s {\n", name);
 		fprintf(serializerSrc, "        val result = with(decoder as JsonDecoder) {\n");
 		fprintf(serializerSrc, "           decodeJsonElement().jsonArray.mapNotNull {\n");
@@ -353,11 +351,9 @@ void PrintSeqKotlinDataSequence(ModuleList* mods, Module* mod, TypeDef* td)
 		fprintf(src, "import com.estos.asnconnector.util.kserialize.AsnRequestErrorSerializer\n");
 	if (needsContextual)
 		fprintf(src, "import kotlinx.serialization.Contextual\n");
-	fprintf(src, "import kotlinx.serialization.Serializable\n");
-	fprintf(src, "import javax.annotation.Generated\n");
-	fprintf(src, "\n");
+	fprintf(src, "import kotlinx.serialization.Serializable\n\n");
 
-	printSequenceComment(src, mod, td, COMMENTSTYLE_JAVA);
+	printSequenceComment(src, mod, td, COMMENTSTYLE_KOTLIN);
 	if (strcmp("AsnRequestError", name) == 0) {
 		fprintf(src, "@Serializable(with = AsnRequestErrorSerializer::class)\n");
 	}
@@ -385,7 +381,7 @@ void PrintSeqKotlinDataSequence(ModuleList* mods, Module* mod, TypeDef* td)
 					fprintf(src, ",\n");
 				bFirst = 0;
 
-				printMemberComment(src, mod, td, e->fieldName, "  ", COMMENTSTYLE_JAVA);
+				printMemberComment(src, mod, td, e->fieldName, "  ", COMMENTSTYLE_KOTLIN);
 				if (e->type->basicType->choiceId == BASICTYPE_UNKNOWN || e->type->basicType->choiceId == BASICTYPE_NULL)
 					fprintf(src, "  @Contextual\n");
 				fprintf(src, "  var");
@@ -430,9 +426,8 @@ void PrintKotlinChoiceDefCode(ModuleList* mods, Module* mod, TypeDef* td)
 	fprintf(src, "package com.estos.asn\n\n");
 	if (needsContextual)
 		fprintf(src, "import kotlinx.serialization.Contextual\n");
-	fprintf(src, "import kotlinx.serialization.Serializable\n");
-	fprintf(src, "import javax.annotation.Generated\n\n");
-	printSequenceComment(src, mod, td, COMMENTSTYLE_JAVA);
+	fprintf(src, "import kotlinx.serialization.Serializable\n\n");
+	printSequenceComment(src, mod, td, COMMENTSTYLE_KOTLIN);
 	fprintf(src, "@Serializable\n");
 	fprintf(src, "open class %s(\n", name);
 	{
@@ -493,9 +488,8 @@ void PrintKotlinEnumDefCode(ModuleList* mods, Module* mod, TypeDef* td)
 	char* enumValue;
 	CNamedElmt* n;
 	fprintf(src, "package com.estos.asn\n\n");
-	fprintf(src, "import kotlinx.serialization.Serializable\n");
-	fprintf(src, "import javax.annotation.Generated\n\n");
-	printSequenceComment(src, mod, td, COMMENTSTYLE_JAVA);
+	fprintf(src, "import kotlinx.serialization.Serializable\n\n");
+	printSequenceComment(src, mod, td, COMMENTSTYLE_KOTLIN);
 	fprintf(src, "@Serializable(with = %s::class)\n", serializerName);
 	fprintf(src, "enum class %s(val value: Int) {\n", name);
 
@@ -506,7 +500,7 @@ void PrintKotlinEnumDefCode(ModuleList* mods, Module* mod, TypeDef* td)
 		{
 			if (count > 0)
 				fprintf(src, ",\n");
-			printMemberComment(src, mod, td, n->name, "  ", COMMENTSTYLE_JAVA);
+			printMemberComment(src, mod, td, n->name, "  ", COMMENTSTYLE_KOTLIN);
 			enumValue = capitalize(n->name);
 			fprintf(src, "  %s(%d)", enumValue, n->value);
 			free(enumValue);
@@ -553,9 +547,8 @@ void PrintKotlinSimpleDef(ModuleList* mods, Module* mod, TypeDef* td)
 	fprintf(src, "package com.estos.asn\n\n");
 	if (strcmp("AsnSystemTime", name) == 0)
 		fprintf(src, "import com.estos.asnconnector.util.kserialize.AsnSystemTimeSerializer\n");
-	fprintf(src, "import kotlinx.serialization.Serializable\n");
-	fprintf(src, "import javax.annotation.Generated\n\n");
-	printSequenceComment(src, mod, td, COMMENTSTYLE_JAVA);
+	fprintf(src, "import kotlinx.serialization.Serializable\n\n");
+	printSequenceComment(src, mod, td, COMMENTSTYLE_KOTLIN);
 	if (strcmp("AsnSystemTime", name) == 0)
 		fprintf(src, "@Serializable(with = AsnSystemTimeSerializer::class)\n");
 	else
@@ -678,7 +671,7 @@ void PrintKotlinOperationClass(Module* mod, ValueDef* vd)
 		fprintf(src, "import kotlinx.serialization.json.jsonObject\n");
 		fprintf(src, "import kotlinx.serialization.serializer\n");
 		fprintf(src, "import kotlin.reflect.KClass\n\n");
-		printOperationComment(src, mod, vd->definedName, COMMENTSTYLE_JAVA);
+		printOperationComment(src, mod, vd->definedName, COMMENTSTYLE_KOTLIN);
 		fprintf(src, "@Serializable\n");
 		fprintf(src, "class %s : AbstractAsnOperation<", name);
 

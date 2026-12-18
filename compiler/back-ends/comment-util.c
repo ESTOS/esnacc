@@ -173,7 +173,7 @@ void printMemberComment(FILE* src, const Module* m, const TypeDef* td, const cha
 			char szPrefix[128] = {0};
 			char szSuffix[128] = {0};
 			strcat_s(szPrefix, 128, szIndent);
-			if (style == COMMENTSTYLE_CPP || style == COMMENTSTYLE_JAVA || style == COMMENTSTYLE_SWIFT)
+			if (style == COMMENTSTYLE_CPP || style == COMMENTSTYLE_JAVA || style == COMMENTSTYLE_KOTLIN || style == COMMENTSTYLE_SWIFT)
 			{
 				strcat_s(szPrefix, 128, "//");
 			}
@@ -307,7 +307,7 @@ bool printOperationComment(FILE* src, const Module* m, const char* szOperationNa
 			const char* szPrefix = "";
 			if (style == COMMENTSTYLE_CPP)
 				szPrefix = "\t//";
-			else if (style == COMMENTSTYLE_SWIFT || style == COMMENTSTYLE_JAVA)
+			else if (style == COMMENTSTYLE_SWIFT || style == COMMENTSTYLE_JAVA || style == COMMENTSTYLE_KOTLIN)
 			{
 				fprintf(src, "/**\n");
 				szPrefix = " *";
@@ -351,7 +351,7 @@ bool printOperationComment(FILE* src, const Module* m, const char* szOperationNa
 			}
 			if (style == COMMENTSTYLE_TYPESCRIPT)
 				fprintf(src, "\t */\n");
-			else if (style == COMMENTSTYLE_SWIFT || style == COMMENTSTYLE_JAVA)
+			else if (style == COMMENTSTYLE_SWIFT || style == COMMENTSTYLE_JAVA || style == COMMENTSTYLE_KOTLIN)
 				fprintf(src, " */\n");
 
 			return true;
